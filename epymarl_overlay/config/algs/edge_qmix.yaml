@@ -1,0 +1,50 @@
+# python src/main.py --config=edge_qmix --env-config=edge_network
+# python src/main.py --config=edge_qmix --env-config=edge_network_complex
+
+
+# QMIX config tuned for the edge_network environment.
+
+name: "edge_qmix"
+
+use_cuda: False
+
+#  Algorithm
+action_selector: "epsilon_greedy"
+agent_output_type: "q"
+learner: "q_learner"
+double_q: True
+use_rnn: False
+mixer: "qmix"
+mixing_embed_dim: 32
+hypernet_layers: 2
+hypernet_embed: 64
+
+# Exploration
+epsilon_start: 1.0
+epsilon_finish: 0.05
+epsilon_anneal_time: 2250   # anneal over 75% of t_max
+evaluation_epsilon: 0.0
+
+# Training budget
+runner: "episode"
+t_max: 3000
+
+#  Replay buffer
+buffer_size: 1000
+batch_size: 32
+
+# Target network
+target_update_interval_or_tau: 200
+
+# Normalisation
+standardise_returns: False
+standardise_rewards: True
+
+# Observation flags
+obs_agent_id: True
+obs_last_action: False
+
+# Model checkpointing
+lr: 0.0005
+save_model: True
+save_model_interval: 1000    # saves at t=1000, 2000, 3000

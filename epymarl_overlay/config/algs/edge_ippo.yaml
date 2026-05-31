@@ -1,0 +1,55 @@
+# IPPO config tuned for the edge_network environment.
+# Run with:  python src/main.py --config=edge_ippo --env-config=edge_network
+#
+# IPPO: Independent PPO — each agent has its own actor-critic with no shared
+# mixer.  Uses a clipped-surrogate policy gradient; usually more sample-
+# efficient than Q-learning methods when the reward signal is dense.
+#
+# NOTE: The parallel runner is replaced with the episode runner because the
+# environment uses a single synchronous MATLAB engine that cannot be
+# parallelised.  batch_size_run=1 and buffer_size are sized accordingly.
+
+name: "edge_ippo"
+
+# ── Hardware ──────────────────────────────────────────────────────────────────
+use_cuda: False
+
+# ── Algorithm ─────────────────────────────────────────────────────────────────
+action_selector: "soft_policies"
+mask_before_softmax: True
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+use_rnn: False
+critic_type: "ac_critic"   # independent (per-agent) critic
+entropy_coef: 0.01         # slightly higher than default to encourage exploration
+eps_clip: 0.2
+epochs: 4
+q_nstep: 5
+
+# ── Training budget ───────────────────────────────────────────────────────────
+# Episode runner: collects 1 full episode per environment step.
+runner: "episode"
+batch_size_run: 1
+t_max: 3000
+
+# ── Buffer ────────────────────────────────────────────────────────────────────
+# PPO re-uses each collected batch for `epochs` gradient updates then discards.
+# A buffer of 1 episode is standard on-policy PPO.
+buffer_size: 1
+batch_size: 1
+
+# ── Optimiser ─────────────────────────────────────────────────────────────────
+lr: 0.0005
+target_update_interval_or_tau: 0.01
+
+# ── Normalisation ─────────────────────────────────────────────────────────────
+standardise_returns: False
+standardise_rewards: True    # PPO benefits from reward normalisation
+
+# ── Observation flags ─────────────────────────────────────────────────────────
+obs_agent_id: True
+obs_last_action: False       # PPO critic sees full state; last-action less critical
+
+# ── Model checkpointing ────────────────────────────────────────────────────────
+save_model: True
+save_model_interval: 1000

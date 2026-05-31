@@ -1,0 +1,54 @@
+# ── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── MATLAB / Simulink ──────────────────────────────────────────────
+# Build caches and autosaves (regenerated on first sim).
+slprj/
+sccprj/
+*.slxc
+*.slx.r*
+*.slx.autosave
+*.mexw64
+*.mexa64
+*.mexmaci64
+*.asv
+*.m~
+
+# ── Experiment artefacts ───────────────────────────────────────────
+# EPyMARL writes everything under results/ — never commit run outputs.
+results/
+**/results/sacred/
+**/results/models/
+**/results/plots/
+**/results/llm_logs/
+*.tb
+events.out.tfevents.*
+
+# ── Secrets ────────────────────────────────────────────────────────
+.env
+.env.local
+*.key
+*.pem
+secrets/
+
+# ── IDE / OS ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,23 @@
+# Edge Network environment config for EPyMARL
+
+env: "edge_network"
+
+env_args:
+  key: "edge_network"          # For Sacred log directory naming
+  model_name: "edge_network"   # Simulink model name
+  dt: 20.0                     # Simulation step size in seconds (5 steps per episode)
+  t_end: 100.0                 # Episode length
+  seed: 0                      # Base seed
+  q_cap: 20                    # Reference queue capacity
+
+# EPyMARL requires these in the env config
+common_reward: True
+reward_scalarisation: "sum"
+
+test_greedy: True
+test_nepisode: 10             # 10 episodes reduces test variance
+test_interval: 400
+log_interval: 400
+runner_log_interval: 400
+learner_log_interval: 400
+t_max: 3000                   # training budget (timesteps)

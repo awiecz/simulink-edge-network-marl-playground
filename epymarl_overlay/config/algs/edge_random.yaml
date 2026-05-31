@@ -1,0 +1,46 @@
+# Random-policy baseline for edge_network.
+# Agents always select actions uniformly at random (epsilon fixed at 1.0
+# in both training and test mode), so no learning influences routing.
+# Run with:  python src/main.py --config=edge_random --env-config=edge_network
+# Run with:  python src/main.py --config=edge_random --env-config=edge_network_complex
+name: "edge_random"
+
+# Hardware 
+use_cuda: False
+
+# Algorithm 
+action_selector: "epsilon_greedy"
+agent_output_type: "q"
+learner: "q_learner"
+double_q: False
+use_rnn: False
+mixer:              # No mixer
+
+# Exploration: fixed at 1.0 so actions are always uniformly random
+epsilon_start: 1.0
+epsilon_finish: 1.0       # never anneals — stays random throughout
+epsilon_anneal_time: 1   
+evaluation_epsilon: 1.0  
+
+# Training budget:
+runner: "episode"
+t_max: 3000
+
+# Replay buffer
+buffer_size: 1000
+batch_size: 32
+
+# Target network
+target_update_interval_or_tau: 200
+
+# Normalisation
+standardise_returns: False
+standardise_rewards: True
+
+# Observation flag
+obs_agent_id: True
+obs_last_action: False
+
+# Checkpointing
+lr: 0.0005
+save_model: True

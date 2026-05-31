@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Simulink Edge Network MARL Playground"
+message: "If you use this software, please cite it as below."
+type: software
+version: "0.1.0"
+date-released: "2026-06-01"
+authors:
+  - family-names: Wieczorkowski
+    given-names: Art
+repository-code: "https://github.com/awiecz/simulink-edge-network-marl-playground"
+abstract: >
+  A multi-agent reinforcement learning testbed for packet-offload routing on
+  a Simulink/SimEvents edge network. Integrates EPyMARL (QMIX, IQL, VDN, IPPO,
+  MAPPO) with an optional LLM-based reward shaper.
+keywords:
+  - multi-agent reinforcement learning
+  - MARL
+  - QMIX
+  - edge computing
+  - Simulink
+  - SimEvents
+  - LLM reward shaping
+license: MIT

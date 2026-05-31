@@ -1,0 +1,27 @@
+# Complex Edge Network environment config for EPyMARL
+env: "edge_network"
+
+env_args:
+  key: "edge_network_complex"
+  model_name: "edge_network_complex"
+  dt: 10.0                    
+  t_end: 40.0                  
+  seed: 0
+  q_cap: 20                     # fallback scalar (ignored when q_caps is set)
+  q_caps:
+    A: 25    # free node, offloads to B; safe headroom
+    B: 20    # shared bottleneck: A and C both offload here; punishing when both offload simultaneously
+    C: 35    # bridge node, competes for B and D simultaneously
+    D: 20    # shared bottleneck: C and E both offload here; punishing when both offload simultaneously
+    E: 45    # always-offload node; large cap absorbs inbound offloads from D/A
+
+# EPyMARL requires these in the env config
+common_reward: True
+reward_scalarisation: "sum"
+
+test_greedy: True
+test_nepisode: 2              
+test_interval: 1000           
+log_interval: 1000
+runner_log_interval: 1000
+learner_log_interval: 1000

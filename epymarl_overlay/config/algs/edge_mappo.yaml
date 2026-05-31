@@ -1,0 +1,52 @@
+# MAPPO config tuned for the edge_network environment.
+# Run with:  python src/main.py --config=edge_mappo --env-config=edge_network
+#
+# MAPPO: Multi-Agent PPO with a centralised value function (critic sees the
+# global state, actors see only local observations).  The key difference from
+# IPPO is critic_type "cv_critic" which conditions on the joint state.
+#
+# NOTE: The parallel runner is replaced with the episode runner because the
+# environment uses a single synchronous MATLAB engine that cannot be
+# parallelised.
+
+name: "edge_mappo"
+
+# ── Hardware ──────────────────────────────────────────────────────────────────
+use_cuda: False
+
+# ── Algorithm ─────────────────────────────────────────────────────────────────
+action_selector: "soft_policies"
+mask_before_softmax: True
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+use_rnn: False
+critic_type: "cv_critic"   # centralised value — uses global state
+entropy_coef: 0.01
+eps_clip: 0.2
+epochs: 4
+q_nstep: 5
+
+# ── Training budget ───────────────────────────────────────────────────────────
+runner: "episode"
+batch_size_run: 1
+t_max: 3000
+
+# ── Buffer ────────────────────────────────────────────────────────────────────
+buffer_size: 1
+batch_size: 1
+
+# ── Optimiser ─────────────────────────────────────────────────────────────────
+lr: 0.0005
+target_update_interval_or_tau: 0.01
+
+# ── Normalisation ─────────────────────────────────────────────────────────────
+standardise_returns: False
+standardise_rewards: True
+
+# ── Observation flags ─────────────────────────────────────────────────────────
+obs_agent_id: True
+obs_last_action: False
+
+# ── Model checkpointing ────────────────────────────────────────────────────────
+save_model: True
+save_model_interval: 1000

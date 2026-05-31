@@ -1,0 +1,14 @@
+# Runtime dependencies for the Python side of Simulink Edge Network MARL Playground.
+# NOTE: The MATLAB Engine for Python is NOT installed via pip — install it
+# from your MATLAB installation (see docs/install.md).
+# NOTE: EPyMARL is cloned separately; its own requirements.txt covers torch
+# and the rest of the RL stack.
+
+numpy>=1.23
+matplotlib>=3.6
+pyyaml>=6.0
+seaborn>=0.12
+
+# Optional: LLM reward shaping
+httpx>=0.27
+openai>=1.0
