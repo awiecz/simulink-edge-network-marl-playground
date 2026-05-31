@@ -64,12 +64,12 @@ def obs_struct_to_arrays(
     Each output vector has shape `(OBS_DIM,)` and lies in [0, 1].
     """
 
-    def _vec(w, s, l, d, drop, q_nb1, cap_nb1, q_nb2, cap_nb2):
+    def _vec(w, s, lq, d, drop, q_nb1, cap_nb1, q_nb2, cap_nb2):
         return np.array(
             [
                 _norm(w, _W_CAP),
                 _norm(s, _W_CAP),
-                _norm(l, _W_CAP),
+                _norm(lq, _W_CAP),
                 _norm(d, _D_CAP),
                 _norm(drop, _DROP_CAP),
                 _norm(q_nb1, cap_nb1),

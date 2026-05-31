@@ -89,7 +89,7 @@ def main() -> int:
     # ── 1. Import check ───────────────────────────────────────────────
     print("\n[1] Importing marl_edge... ", end="", flush=True)
     try:
-        from marl_edge.simulink_env import SimulinkEnv, AGENTS, N_AGENTS, N_ACTIONS, OBS_DIM
+        from marl_edge.simulink_env import SimulinkEnv, AGENTS
     except ImportError as exc:
         print(f"FAIL\n    {exc}")
         print(f"    Make sure {_SRC_DIR} is on PYTHONPATH or run from the repo root.")
@@ -129,7 +129,7 @@ def main() -> int:
     )
 
     # ── 4. Step loop ──────────────────────────────────────────────────
-    print(f"\n[4] Running episode with all-local actions (action=1 for all agents)...")
+    print("\n[4] Running episode with all-local actions (action=1 for all agents)...")
     all_local = {a: 1 for a in AGENTS}
     total_return = 0.0
     step = 0
